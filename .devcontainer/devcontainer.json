@@ -1,0 +1,19 @@
+{
+	"name": "Shopee Connector",
+	"image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0",
+	"features": {
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
+		"ghcr.io/devcontainers/features/node:1": {}
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"ms-dotnettools.csharp",
+				"bradlc.vscode-tailwindcss",
+				"cweijan.vscode-mysql-client2"
+			]
+		}
+	},
+	"forwardPorts": [3000, 5205, 3306],
+	"postCreateCommand": "dotnet tool restore && dotnet restore api/apps/shopee-sv && npm --prefix app/shopee-auth ci"
+}
