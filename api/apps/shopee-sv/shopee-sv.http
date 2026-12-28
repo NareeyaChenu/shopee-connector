@@ -1,0 +1,23 @@
+@host = http://localhost:5205
+
+GET {{host}}/api/shopee/v1/app-info
+
+###
+
+GET {{host}}/api/shopee/v1/shops
+
+###
+
+GET {{host}}/api/shopee/v1/orders
+
+###
+
+POST {{host}}/webhook/shopee/v1/order
+Content-Type: application/json
+
+{
+  "shop_id": 555001,
+  "code": 3,
+  "timestamp": 1830000000,
+  "data": { "ordersn": "2612280001ABCD", "status": "READY_TO_SHIP", "update_time": 1830000000 }
+}
